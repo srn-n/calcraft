@@ -37,7 +37,7 @@ part is a checklist you can reuse for your other projects.
 
 ## 2. Who did what
 
-| Step | You | Claude |
+| Step | Owner | Build side |
 |---|---|---|
 | Decide what to build or fix (chat, Notion "Up next") | ✅ | |
 | Write the code, tests, docs and release notes | | ✅ |
@@ -47,7 +47,7 @@ part is a checklist you can reuse for your other projects.
 | Check the checksums, sign the AAB and APK, verify them | | ✅ |
 | Put the signed files and the upload notes in `CalculatorApp`, delete the old ones | | ✅ |
 | Upload the AAB in Play Console and send it for review | ✅ | |
-| Email testers (Claude drafts it) | ✅ | ✍️ |
+| Email testers (draft prepared) | ✅ | ✍️ |
 
 You only ever do three things: push, upload and send.
 
@@ -176,7 +176,7 @@ that time.
      certificate SHA-256 **`97:62:36:B6:…:1B:A3`**. It must be this same fingerprint every
      release, or Play rejects the upload.
    - Check that the package, versionCode and versionName are right and that the only permission is
-     VIBRATE. Claude checks this with `androguard`; `aapt dump badging` works too.
+     VIBRATE. Check it with `aapt dump badging` (or `androguard`).
 7. **Deliver and clean up:**
    - Put the signed AAB and APK and an updated `PLAY-STORE-UPLOAD.md` (version and checksums) in
      `CalculatorApp\`.
@@ -189,11 +189,8 @@ that time.
    - A newer release on the same track replaces one still waiting for review.
 9. **Email testers** once it's approved. The draft is in `docs/releases/<ver>.md`.
 
-## 6. The paper trail (so any AI or person can carry on)
+## 6. The paper trail (so anyone can carry on)
 
-- **`AGENTS.md`** (repo root, **local only, git-ignored**): the full context, house rules and current
-  state. Codex reads it automatically, and `CLAUDE.md` points to it. Neither is pushed to GitHub,
-  because they hold local paths and workflow details. They're kept up to date on your PC.
 - **`docs/releases/<version>.md`**: one per release, from `_TEMPLATE.md`. It has the previous
   releases in short, what changed and why, checks, files touched, Play notes and the tester email.
 - **`docs/changes/YYYY-MM-DD-*.md`**: records for changes that don't bump the version.
@@ -213,7 +210,7 @@ that time.
 | 1.0.6 | 11 | Units cards fit their values |
 | 1.0.7 | 12 | Scientific mode keeps the display |
 | 1.0.8 | 13 | Bottom scientific row no longer clipped |
-| 1.0.9 | 14 | Closed scientific panel shows nothing; agent files local-only |
+| 1.0.9 | 14 | Closed scientific panel shows nothing; web-to-Play playbook |
 | 1.1.0 | 15 | fx close no longer snaps; ☰ → Share app |
 | 1.1.1 | 16 | Seamless opening: first-frame colour, mini calculator grows into the app, faster repeat launch (first Production release) |
 | 1.1.2 | 17 | Play suggestions: EdgeToEdge.enable(), R8 obfuscation 36% → 88% (own asset loader), AGP 9.5 |
@@ -245,7 +242,7 @@ that time.
 [ ] Create a NEW upload key per app in <repo>/.signing/ (keytool, step 4.4); back it up
 [ ] Make <AppName>App\ next to the repo for signed outputs + store\ assets
 [ ] Play Console: new app → Play App Signing → app content → listing → closed test (+ Google Group)
-[ ] Add AGENTS.md (git-ignored, local only) + docs/releases/_TEMPLATE.md so any agent can carry on
+[ ] Add docs/releases/_TEMPLATE.md + docs/PROJECT-NOTES.md so anyone can carry on
 [ ] First release: versionCode 1 (or continue), versionName 1.0.0 → push → sign → upload
 ```
 

@@ -1,14 +1,11 @@
 # Project notes (long-term memory)
 
-Quick reference for anyone (or any AI session) picking this project up. Keep it current.
-The full hand-off file is **`AGENTS.md`** at the repo root (Codex and Claude both read it). Since 1.0.9 it
-and `CLAUDE.md` are **local-only** (git-ignored): they exist in `C:\Working Projects\CalculatorWeb`
-and are kept up to date there, but they're not on GitHub.
+Quick reference for anyone picking this project up. Keep it current.
 
 **Rule:** every update ships with a Markdown record:
 - App releases get `docs/releases/<version>.md`, written from `docs/releases/_TEMPLATE.md`.
 - Anything else gets `docs/changes/YYYY-MM-DD-<topic>.md`.
-- Each update also refreshes `AGENTS.md` §9 and §10.
+- Each update also refreshes the release history below.
 
 ## Identity
 - App: **Bouncy Calculator**, by **Simply Made Studio**. No personal credits in the app.
@@ -103,8 +100,7 @@ and are kept up to date there, but they're not on GitHub.
 - 1.0.8 (code 13): the bottom scientific row (π e n! 1/x EE) shows its full 3D edge. The panel's
   clipping used to slice it, leaving a hard line above the MC row. See `docs/releases/1.0.8.md`.
 - 1.0.9 (code 14): a closed scientific panel shows nothing; the 1.0.8 shadow room made the hidden keys'
-  tops peek out above the MC row. `AGENTS.md` and `CLAUDE.md` are now local-only. See
-  `docs/releases/1.0.9.md`.
+  tops peek out above the MC row. See `docs/releases/1.0.9.md`.
 - 1.1.0 (code 15): the fx close no longer snaps at the end (the keys fade out early), and there's a new
   ☰ → Share app row with the Play link (native share sheet on Android). See `docs/releases/1.1.0.md`.
 - 1.1.1 (code 16): a seamless opening. The splash is the right colour from the first frame, the mini

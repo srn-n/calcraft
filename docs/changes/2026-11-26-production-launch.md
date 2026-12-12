@@ -32,7 +32,7 @@ No code change and no version bump. This records the move from closed testing to
   optimisation. These are optional, for a later update.
 
 ## How it was done
-- Claude prepared the release in Play Console: promoted it, wrote the notes, set the countries, and
+- The release was prepared in Play Console: promoted it, wrote the notes, set the countries, and
   checked there were no errors ("Ready to release").
 - Samiur clicked the final **Save** and **Submit changes for review**. Play Console didn't respond to
   automated clicks on those two buttons, so expect that again next time.

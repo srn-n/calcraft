@@ -14,4 +14,3 @@ where he keeps getting stuck on key folders.
   - the `keystore.properties` format, the one-time setup, and every release step with commands
   - the release history so far
   - a troubleshooting table and a reusable checklist for new apps
-- **`AGENTS.md`:** the repo map now points to the playbook.
