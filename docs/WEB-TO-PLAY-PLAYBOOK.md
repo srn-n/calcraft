@@ -214,6 +214,7 @@ that time.
 | 1.1.0 | 15 | fx close no longer snaps; ☰ → Share app |
 | 1.1.1 | 16 | Seamless opening: first-frame colour, mini calculator grows into the app, faster repeat launch (first Production release) |
 | 1.1.2 | 17 | Play suggestions: EdgeToEdge.enable(), R8 obfuscation 36% → 88% (own asset loader), AGP 9.5 |
+| 1.2.0 | 18 | Lavender Dream Exclusive theme (29 in all); listing rewritten for search |
 
 ## 8. Where projects usually get stuck (and the fix)
 

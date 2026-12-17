@@ -61,6 +61,8 @@ export const THEMES = [
     swatch: { bg: '#ffe3ef', key: '#ffffff', op: '#ffc2dc', accent: '#ff4f9a', text: '#8a1f55' } },
   { id: 'kitten', exclusive: true, name: 'Mochi Kitten', ref: 'Mochi the sleepy kitten · paw-print keys', label: 'MOCHI · NAP TIME', scheme: 'light', sound: 'wood',
     swatch: { bg: '#fdf1e4', key: '#fffdf9', op: '#ffd9cf', accent: '#f29fb0', text: '#5b3a2a' } },
+  { id: 'unicorn', exclusive: true, name: 'Lavender Dream', ref: 'Lumi the unicorn · rainbows, clouds and sparkles', label: 'LUMI ✦ DREAM', scheme: 'light', sound: 'tick',
+    swatch: { bg: '#ece2fb', key: '#fbf8ff', op: '#dccbf7', accent: '#a585e2', text: '#4b2e74' } },
 ];
 
 // Removed themes map to their replacements, so a saved choice never falls back to the default.

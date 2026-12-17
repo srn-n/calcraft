@@ -18,7 +18,7 @@ Quick reference for anyone picking this project up. Keep it current.
 - Play package (permanent): **`com.simplymadestudio.bouncycalculator`**. The Java namespace stays
   `net.simplymadestudio.bouncycalculator` (internal only).
 - Version lives in `android/app/build.gradle`. Raise `versionCode` on every Play upload (currently
-  **17 = 1.1.2**).
+  **18 = 1.2.0**).
 - WebView wrapper, assets served from `https://appassets.androidplatform.net/assets/www/` by a small
   in-app loader (`AssetPaths`, since 1.1.2; `androidx.webkit`'s `WebViewAssetLoader` before).
   `MainActivity` is a `ComponentActivity` using `EdgeToEdge.enable()`. Build: AGP 9.5 / Gradle 9.9.
@@ -109,3 +109,6 @@ Quick reference for anyone picking this project up. Keep it current.
 - 1.1.2 (code 17): Play's two Production suggestions. Edge-to-edge now uses `EdgeToEdge.enable()`.
   R8: obfuscation is 88% (was 36%) after dropping `androidx.webkit`, optimised resource shrinking is
   on, and the build uses AGP 9.5.3 / Gradle 9.9.2. See `docs/releases/1.1.2.md`.
+- 1.2.0 (code 18): a new Exclusive theme, Lavender Dream (Lumi the unicorn), with its own reactions
+  and sounds: 29 themes in all. The store listing was
+  rewritten for search. See `docs/releases/1.2.0.md`.

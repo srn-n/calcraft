@@ -1,44 +1,104 @@
 # Google Play listing: Bouncy Calculator
 
-## Main store listing
+## Main store listing (default language: English, United States)
 
-**App name** (30 max)
-Bouncy Calculator
+**App name** (30 max, 30 used)
+Bouncy Calculator: Cute Themes
 
-**Short description** (80 max)
-Maths, but make it bouncy. 28 themes, live answers and games on the keypad.
+**Short description** (80 max, 79 used)
+Aesthetic calculator: 29 themes, live answers, math games, tip & unit converter
 
-**Full description** (4,000 max)
+**Full description** (4,000 max, 1,927 used)
 
-A calculator is a simple tool. Bouncy Calculator makes it a joy to use.
+```
+Bouncy Calculator is a fun, aesthetic calculator with 29 themes, live answers and math games right on the keypad. Every key bounces, and the answer appears while typing.
 
-Every key bounces. The answer appears while you type. Swipe the display to delete, pull it down to clear, and pull it up to see everything you've worked out today. Pick from 28 themes. 23 are modelled on real objects: a 1987 Braun pocket calculator, a Swiss railway clock, a green-screen terminal, an Apollo flight computer, a typewriter and more. Five Exclusive themes put original characters right on the keys: Nova the little astronaut, Kage the ronin, Weaver the masked wall-climber, Starla the pop star and Mochi the sleepy kitten.
-
-**A calculator that understands you**
-• See the answer as you type, before you press =
-• Tap anywhere in your sum to fix a single digit
-• One bracket key that knows whether to open or close
-• Percent that works like a desk calculator: 200 + 10% = 220
+Smart calculator with live answers
+• See the answer before pressing equals
+• Tap any digit in a sum to fix just that one
+• One bracket key that knows when to open and when to close
+• Desk-style percent, so 200 + 10% gives 220
 • Write 2π or 3(4) and it just works
-• Scientific functions, degrees and radians, memory keys
-• A paper-tape history you can search and reuse
+• Swipe the display to delete, pull down to clear, pull up to see today's sums
 
-**Tools**
-• Tip & Split: tip slider, number of people, round up
+29 calculator themes
+23 retro-inspired themes are modelled on real objects, including a classic 1980s pocket calculator, a Swiss railway clock, a green-screen terminal, an Apollo flight computer and a typewriter. Six Exclusive themes put original characters right on the keys, each with its own moves and sounds: Nova the little astronaut, Kage the ronin, Weaver the masked hero, Starla the pop star, Mochi the sleepy kitten and Lumi the lavender unicorn.
+
+Scientific calculator with history
+Scientific functions, degrees and radians, memory keys, and a paper-tape history to search and reuse past answers.
+
+Everyday tools built in
+• Tip calculator: tip slider, split the bill by number of people, round up
 • Unit converter: length, mass, temperature, area, volume, speed, data and time
-• Percent helper: X% of Y, % change and discounts
-• Bills: track electricity, water, rent and more, with due dates, overdue alerts and monthly totals
+• Percentage calculator: X% of Y, percentage change and discounts
+• Bill tracker: electricity, water, rent and more, with due dates, overdue badges and monthly totals
 
-**Maths games, played on the calculator's own keypad**
-• Sprint: 60 seconds of mental maths, with combos
-• Make 24: four numbers, each used once, to make 24
-• Broken Keys: some keys are cracked. Reach the target anyway
-• Estimate: no time to calculate, so guess close
+Math games on the keypad
+• Sprint: 60 seconds of mental math with combos
+• Make 24: use four numbers, each once, to make 24
+• Broken Keys: some keys are cracked, so find another way to the target
+• Estimate: no time to calculate, so guess as close as possible
 
-**Private by design**
-Bouncy Calculator has no internet access, no ads, no accounts and no tracking. Everything stays on your phone.
+Private by design
+Works fully offline, with no internet access, no ads, no accounts and no tracking. Everything stays on the phone.
 
 Made in Sydney by Simply Made Studio.
+```
+
+## Translation: English (Australia) and English (United Kingdom)
+
+Same name. Uses "maths".
+
+**Short description** (80 used)
+Aesthetic calculator: 29 themes, live answers, maths games, tip & unit converter
+
+**Full description** (1,903 used)
+
+```
+Bouncy Calculator is a fun, aesthetic calculator with 29 themes, live answers and maths games right on the keypad. Every key bounces, and the answer appears while typing.
+
+Smart calculator with live answers
+• See the answer before pressing equals
+• Tap any digit in a sum to fix just that one
+• One bracket key that knows when to open and when to close
+• Desk-style percent, so 200 + 10% gives 220
+• Write 2π or 3(4) and it just works
+• Swipe the display to delete, pull down to clear, pull up to see today's sums
+
+29 calculator themes
+23 retro-inspired themes are modelled on real objects, including a classic 1980s pocket calculator, a Swiss railway clock, a green-screen terminal, an Apollo flight computer and a typewriter. Six Exclusive themes put original characters right on the keys, each with its own moves and sounds: Nova the little astronaut, Kage the ronin, Weaver the masked hero, Starla the pop star, Mochi the sleepy kitten and Lumi the lavender unicorn.
+
+Scientific calculator with history
+Scientific functions, degrees and radians, memory keys, and a paper-tape history to search and reuse past answers.
+
+Everyday tools built in
+• Tip calculator: tip slider, split the bill by number of people, round up
+• Unit converter: length, mass, temperature, area, volume, speed, data and time
+• Percentage calculator: X% of Y, percentage change and discounts
+• Bill tracker: electricity, water, rent and more, with due dates, overdue badges and monthly totals
+
+Maths games on the keypad
+• Sprint: 60 seconds of mental maths with combos
+• Make 24: use four numbers, each once, to make 24
+• Broken Keys: some keys are cracked, so find another way to the target
+• Estimate: no time to calculate, so guess as close as possible
+
+Private by design
+Works fully offline, with no internet access, no ads, no accounts and no tracking. Everything stays on the phone.
+
+Made in Sydney by Simply Made Studio.
+```
+
+## Why this wording (Dec 2026)
+- The plain word "calculator" is owned by preloaded apps with millions of installs. The name and
+  short description aim at the less crowded searches instead: "cute calculator", "calculator
+  themes", "aesthetic calculator".
+- The first sentence of the full description carries the search words. Each tool name ("tip
+  calculator", "unit converter", "percentage calculator", "bill tracker", "scientific calculator")
+  appears once. Repeating them counts as keyword stuffing under Play's metadata policy.
+- No other brand names (the Braun theme is described as "a classic 1980s pocket calculator"), and
+  no wording that points at someone else's character.
+- Give each change two to four weeks before judging it: rankings move slowly for a new app.
 
 ## Store settings
 

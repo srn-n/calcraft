@@ -1,4 +1,4 @@
-// Artwork for the four Exclusive themes: original characters by Simply Made Studio.
+// Artwork for the Exclusive themes: original characters by Simply Made Studio.
 // Drawn as tiny inline SVGs (no image files) and applied through CSS custom properties:
 //   --art-char   the character, on the = key and in the header
 //   --art-op     a small motif in the corner of the operator keys
@@ -83,6 +83,24 @@ export const ART = {
       <ellipse cx="20" cy="41.5" rx="3.2" ry="2" fill="#f7b3c2" opacity=".8"/><ellipse cx="44" cy="41.5" rx="3.2" ry="2" fill="#f7b3c2" opacity=".8"/>`),
     op: S(`<ellipse cx="32" cy="40" rx="12" ry="10" fill="#f29fb0"/><circle cx="17" cy="25" r="5.4" fill="#f29fb0"/><circle cx="27" cy="17" r="5.4" fill="#f29fb0"/><circle cx="37" cy="17" r="5.4" fill="#f29fb0"/><circle cx="47" cy="25" r="5.4" fill="#f29fb0"/>`),
     ac: S(`<circle cx="30" cy="34" r="18" fill="#ffb38a" stroke="#4a3226" stroke-width="2.5"/><path d="M14 30q16 6 32-6M16 42q14-2 26-16M24 17q10 10 6 34" stroke="#4a3226" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M46 46q6 4 10 0" stroke="#4a3226" stroke-width="2.5" fill="none" stroke-linecap="round"/>`),
+  },
+  // Lumi, a kawaii lavender unicorn: a wide soft face, big shiny eyes, a tilted gold horn, one big
+  // pastel swirl curl over her brow and a little star clip
+  unicorn: {
+    char: S(`
+    <path d="M14 27l-3-13 11 7z" fill="#fff" stroke="#5b3b8c" stroke-width="2.2" stroke-linejoin="round"/><path d="M15.5 23l-1.5-5.5 5 3.2z" fill="#ffc7de"/>
+    <path d="M50 27l3-13-11 7z" fill="#fff" stroke="#5b3b8c" stroke-width="2.2" stroke-linejoin="round"/><path d="M48.5 23l1.5-5.5-5 3.2z" fill="#ffc7de"/>
+    <path d="M10 42c0-13 9-21 22-21s22 8 22 21c0 10-9 16-22 16S10 52 10 42z" fill="#fff" stroke="#5b3b8c" stroke-width="2.4"/>
+    <path d="M33 24l4-19 2.5 19.5z" fill="#ffd36b" stroke="#5b3b8c" stroke-width="1.8" stroke-linejoin="round" transform="rotate(10 36 24)"/>
+    <path d="M12 36c-1-10 7-16 15-15 7 1 10 6 9 11-1 4-5 5-7 3-2-2 0-5 2-4" fill="#d7c4ff" stroke="#5b3b8c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14 33c1-5 5-8 10-8" stroke="#ffb3d1" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M47 27l1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.4-2.5 1.4.5-2.8-2-2 2.8-.4z" fill="#ffb3d1" stroke="#5b3b8c" stroke-width="1"/>
+    <ellipse cx="23" cy="45" rx="4.6" ry="5.4" fill="#3a2160"/><ellipse cx="41" cy="45" rx="4.6" ry="5.4" fill="#3a2160"/>
+    <circle cx="24.8" cy="42.8" r="2" fill="#fff"/><circle cx="42.8" cy="42.8" r="2" fill="#fff"/><circle cx="21.6" cy="47.4" r="1" fill="#fff"/><circle cx="39.6" cy="47.4" r="1" fill="#fff"/>
+    <ellipse cx="15.5" cy="51" rx="3.6" ry="2.1" fill="#ffb3d1"/><ellipse cx="48.5" cy="51" rx="3.6" ry="2.1" fill="#ffb3d1"/>
+    <path d="M30 51.5q2 1.6 4 0" stroke="#5b3b8c" stroke-width="1.6" fill="none" stroke-linecap="round"/>`),
+    op: S(`<path d="M8 48a24 24 0 0 1 48 0" fill="none" stroke="#ffb3d1" stroke-width="6" stroke-linecap="round"/><path d="M16 48a16 16 0 0 1 32 0" fill="none" stroke="#bfeedd" stroke-width="6" stroke-linecap="round"/><path d="M24 48a8 8 0 0 1 16 0" fill="none" stroke="#b8e1ff" stroke-width="6" stroke-linecap="round"/>`),
+    ac: S(`<path d="M16 46a10 10 0 0 1 2-19.6A13 13 0 0 1 43 24a10 10 0 0 1 7 18.6q-2 3.4-6 3.4H16z" fill="#fbf8ff" stroke="#7a5aa8" stroke-width="3" stroke-linejoin="round"/><path d="M50 8l1.6 4.4L56 14l-4.4 1.6L50 20l-1.6-4.4L44 14l4.4-1.6z" fill="#ffd36b"/>`),
   },
 };
 

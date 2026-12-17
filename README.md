@@ -3,7 +3,7 @@
 By **[Simply Made Studio](https://www.simplymadestudio.net)**, Sydney. Small software that asks for nothing and works beautifully.
 
 A fast, offline, deeply interactive calculator. The maths is simple, so the UI is the product.
-It has 28 themes (23 based on real objects and 5 Exclusive character themes), focused tools, and four games you play on the calculator's own keypad.
+It has 29 themes (23 based on real objects and 6 Exclusive character themes), focused tools, and four games you play on the calculator's own keypad.
 
 - **No framework**: vanilla ES modules plus Vite. About 23 KB of JS and 12 KB of CSS gzipped (the old v4 shipped 180 KB of React).
 - **Safe engine**: tokeniser → Pratt parser → evaluator. No `eval` and no `Function()`, so pasted text can never run code.
@@ -79,7 +79,7 @@ To change the length, edit `FULL_MS` in `src/ui/splash.js` and `--c` in `splash.
 
 ## Phones
 
-- Keys size themselves to the screen: the bottom row is never pushed under Safari's or Chrome's toolbar, from a 320×480 phone up to a Pro Max, in all 28 themes, with the fx panel open or closed.
+- Keys size themselves to the screen: the bottom row is never pushed under Safari's or Chrome's toolbar, from a 320×480 phone up to a Pro Max, in all 29 themes, with the fx panel open or closed.
 - Short screens (and the fx panel or games on mid-size phones) fold the tabs into the icon row to give the keys more room.
 - Landscape phones get a two-column layout: display and fx keys on the left, keypad on the right.
 - No zoom-on-focus (all inputs ≥ 16px), no pull-to-refresh while swiping, no iOS long-press callout on keys, 44px+ touch targets, and no layout shift on load.

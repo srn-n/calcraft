@@ -1,5 +1,5 @@
 // Synthesised key sounds, one voice per theme. No audio files (zero bytes of assets).
-// The five Exclusive themes have full signature sets instead (signature.js).
+// The Exclusive themes have full signature sets instead (signature.js).
 import { SIGNATURE } from './signature.js';
 //
 // Every voice is a short "body" tone with a pitch sweep, an optional noise transient (the click
@@ -75,6 +75,7 @@ const VOICES = {
   ronin:     { num: V('triangle', 950, 700, 26, 0.08, 0.6, 5000), op: V('triangle', 760, 560, 30, 0.08, 0.6, 4500), eq: V('sine', 2400, 2600, 300, 0.04, 0.4, 0, 3600) },// wood clack, blade ring
   pinkpop:   { num: V('sine', 1800, 2300, 26, 0.05), op: V('sine', 1400, 1900, 30, 0.05), eq: V('sine', 1047, 1568, 260, 0.05, 0, 0, 2093) },                          // sparkle, pop chime
   kitten:    { num: V('sine', 760, 920, 40, 0.07, 0.05, 2600), op: V('sine', 640, 800, 46, 0.07, 0.05, 2400), eq: V('sine', 620, 900, 240, 0.06, 0, 2000, 1240) },     // soft boop, little mew
+  unicorn:   { num: V('sine', 1568, 2093, 30, 0.05), op: V('sine', 1319, 1760, 34, 0.05), eq: V('sine', 1047, 1568, 320, 0.05, 0, 0, 2637) },                         // harp sparkle, dreamy chime
   paperback: { num: V('sine', 520, 360, 34, 0.08, 0.4, 2400), op: V('sine', 440, 300, 40, 0.08, 0.4, 2200), eq: V('sine', 392, 523, 160, 0.07) },                             // soft page tap
 };
 // Older profile names (still accepted, e.g. from tests or saved data).

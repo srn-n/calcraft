@@ -6,7 +6,7 @@
 
 export const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.simplymadestudio.bouncycalculator';
 export const SHARE_TITLE = 'Bouncy Calculator';
-export const SHARE_TEXT = 'Bouncy Calculator: a calculator that’s actually fun. Bouncy keys, 28 themes, handy tools and maths games. Free on Google Play:';
+export const SHARE_TEXT = 'Bouncy Calculator: a calculator that’s actually fun. Bouncy keys, 29 themes, handy tools and maths games. Free on Google Play:';
 
 /** Returns how it was shared: 'native' | 'web' | 'cancelled' | 'copied'. */
 export async function shareApp(copy) {

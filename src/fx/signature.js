@@ -1,4 +1,4 @@
-// Signature sound sets for the five Exclusive themes. Pure Web Audio synthesis, no audio files.
+// Signature sound sets for the Exclusive themes. Pure Web Audio synthesis, no audio files.
 //
 // Each character has its own instrument and scale, so the number keys play a little tune as you
 // type (digit 0-9 picks a note), plus its own sounds for operators, AC, =, errors and a short
@@ -8,10 +8,12 @@
 //   Weaver  web "thwip" sweeps and a minor scale, a full thwip-and-land on =
 //   Starla  glockenspiel bells, a sparkle "ta-da" on =
 //   Mochi   soft marimba, paw pats, a little "mew" on = and a purr
+//   Lumi    harp and celesta in a dreamy major scale, a magic glissando and a happy whinny on =
 
 const PENTA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];   // major pentatonic, two octaves
 const IN    = [0, 1, 5, 7, 8, 12, 13, 17, 19, 20];   // Japanese in scale
 const MINOR = [0, 3, 5, 7, 10, 12, 15, 17, 19, 22];  // minor pentatonic
+const LYDIAN = [0, 2, 4, 6, 7, 9, 11, 12, 14, 16];  // bright, dreamy
 const hz = (root, semi) => root * 2 ** (semi / 12);
 const digit = (d) => (/^[0-9]$/.test(String(d)) ? Number(d) : 5);
 
@@ -119,6 +121,26 @@ function mew(a, out, t, g, base = 700) {
   o.start(t); l.start(t); o.stop(t + 0.4); l.stop(t + 0.4);
 }
 
+/** Harp pluck: a warm triangle with a soft octave shimmer. */
+function harp(a, out, f, t, g, dur = 0.6) {
+  tone(a, out, { type: 'triangle', f, t, dur, g, atk: 0.003, lp: 5000 });
+  tone(a, out, { f: f * 2, t, dur: dur * 0.4, g: g * 0.3 });
+}
+
+/** Lumi's whinny: a small, cute neigh that rises, wobbles fast and falls. */
+function whinny(a, out, t, g, base = 900) {
+  const o = a.createOscillator(), flt = a.createBiquadFilter(), env = a.createGain(), l = a.createOscillator(), lg = a.createGain();
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(base, t);
+  o.frequency.exponentialRampToValueAtTime(base * 1.5, t + 0.08);
+  o.frequency.exponentialRampToValueAtTime(base * 0.7, t + 0.45);
+  l.frequency.value = 22; lg.gain.value = base * 0.06; l.connect(lg).connect(o.frequency);
+  flt.type = 'bandpass'; flt.frequency.value = base * 1.6; flt.Q.value = 1.2;
+  env.gain.setValueAtTime(0.0001, t); env.gain.linearRampToValueAtTime(g, t + 0.03); env.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
+  o.connect(flt).connect(env).connect(out);
+  o.start(t); l.start(t); o.stop(t + 0.55); l.stop(t + 0.55);
+}
+
 // kind: num (detail = the digit), op, ac, eq, win, error, theme
 export const SIGNATURE = {
   astro: {
@@ -198,6 +220,24 @@ export const SIGNATURE = {
       hiss(a, o, { t, dur: 0.45, g: 0.06, f: 280, type: 'lowpass', am: 24 }); // purr
       mew(a, o, t + 0.3, 0.1);
       [0, 4, 7].forEach((s, i) => marimba(a, o, hz(523.25, s + 12), t + 0.62 + i * 0.09, 0.06));
+    },
+  },
+
+  unicorn: {
+    num: (a, o, t, d) => { const f = hz(783.99, LYDIAN[digit(d)]); harp(a, o, f, t, 0.06, 0.45); bell(a, echo(a, o), f * 2, t + 0.01, 0.012, 0.3); },
+    op: (a, o, t) => { tone(a, o, { f: 1500, f1: 2600, glide: 0.05, t, dur: 0.09, g: 0.045 }); hiss(a, o, { t, dur: 0.07, g: 0.015, f: 7000, type: 'highpass' }); },
+    ac: (a, o, t) => { [16, 14, 12, 11, 9, 7, 6, 4, 2, 0].forEach((s, i) => harp(a, o, hz(783.99, s), t + i * 0.022, 0.035, 0.3)); hiss(a, o, { t, dur: 0.25, g: 0.03, f: 5000, f1: 1500, q: 0.8 }); },
+    eq: (a, o, t) => {
+      LYDIAN.forEach((s, i) => harp(a, o, hz(523.25, s + 12), t + i * 0.028, 0.04, 0.4));           // magic glissando
+      [0, 4, 7, 11].forEach((s) => bell(a, echo(a, o), hz(1046.5, s), t + 0.3, 0.025, 0.9));        // dreamy chord
+      whinny(a, o, t + 0.34, 0.035, 1100);
+    },
+    error: (a, o, t) => { harp(a, o, hz(659.25, 4), t, 0.06); harp(a, o, hz(659.25, 1), t + 0.16, 0.06, 0.7); },
+    theme: (a, o, t) => {
+      whinny(a, o, t, 0.06);
+      hiss(a, o, { t: t + 0.25, dur: 0.6, g: 0.035, f: 1200, f1: 9000, q: 0.7 });                    // shimmer
+      [0, 2, 4, 6, 7, 9, 11, 12, 14, 16, 19].forEach((s, i) => harp(a, o, hz(523.25, s + 12), t + 0.3 + i * 0.03, 0.035, 0.4));
+      [0, 4, 7, 11, 14].forEach((s) => bell(a, echo(a, o), hz(1046.5, s), t + 0.66, 0.025, 1.1));
     },
   },
 };

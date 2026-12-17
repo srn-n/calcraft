@@ -14,6 +14,8 @@ const HEART = (c) => SVG(`<path d="M12 21S2 14.5 2 8.2C2 4.6 6.4 2.6 9.2 5.4L12 
 const PAW = (c) => SVG(`<ellipse cx="12" cy="15.5" rx="5.5" ry="4.6" fill="${c}"/><circle cx="5" cy="9.5" r="2.4" fill="${c}"/><circle cx="9.5" cy="5.5" r="2.4" fill="${c}"/><circle cx="14.5" cy="5.5" r="2.4" fill="${c}"/><circle cx="19" cy="9.5" r="2.4" fill="${c}"/>`);
 const WEB = (c) => SVG(`<g fill="none" stroke="${c}" stroke-width="1.3" stroke-linecap="round"><path d="M24 2L0 26M24 2v24M24 2H0M24 2L8 26M24 2L0 12"/><path d="M18 2q.5 5 6 6M12 2q1.5 9 12 12M6 2q2.5 14 18 18"/></g>`, 26);
 const DOT = (c) => SVG(`<circle cx="12" cy="12" r="6" fill="${c}"/>`);
+const CLOUD = (c) => SVG(`<path d="M5 18a4 4 0 0 1 .6-8 5.5 5.5 0 0 1 10.6-1.4A4.2 4.2 0 0 1 19.6 18z" fill="${c}"/>`);
+const RAINBOW = 'radial-gradient(circle farthest-side at 50% 100%, transparent 58%, #d7c4ff 59% 66%, #b8e1ff 67% 74%, #bfeedd 75% 82%, #ffe39e 83% 90%, #ffb3d1 91% 98%, transparent 99%)';
 
 // Each character's personality. Keyframes animate `transform` on the character itself.
 export const CAST = {
@@ -56,6 +58,16 @@ export const CAST = {
     ac: [{ transform: 'none' }, { transform: 'scale(1.1,.55) translateY(30%)', offset: 0.35 }, { transform: 'scale(1.1,.55) translateY(30%)', offset: 0.6 }, { transform: 'none' }],
     burst: 'paws',
     idle: 'sleep', idleFx: 'z',
+  },
+  unicorn: {
+    colors: ['#d7c4ff', '#ffb3d1', '#b8e1ff', '#bfeedd', '#ffd36b'],
+    // a happy hop with a little twirl of the horn
+    eq: [{ transform: 'none' }, { transform: 'scale(1.1,.86) translateY(8%)', offset: 0.15 }, { transform: 'translateY(-40%) rotate(-14deg)', offset: 0.45 }, { transform: 'translateY(-34%) rotate(10deg)', offset: 0.62 }, { transform: 'scale(1.06,.94)', offset: 0.85 }, { transform: 'none' }],
+    eqMs: 820,
+    // tosses her mane: a quick shake left and right
+    ac: [{ transform: 'none' }, { transform: 'rotate(-16deg)', offset: 0.25 }, { transform: 'rotate(14deg)', offset: 0.55 }, { transform: 'rotate(-6deg)', offset: 0.8 }, { transform: 'none' }],
+    burst: 'rainbow', lucky: true, errorMark: '?',
+    idle: 'prance', idleFx: 'dream',
   },
 };
 
@@ -189,6 +201,30 @@ const BURSTS = {
   },
 };
 
+// Lumi's rainbow: an arc rises across the display, little clouds at its ends, sparkles along it.
+// A "lucky" answer (77, 111, 777…) gets a double rainbow and a shower of stars.
+BURSTS.rainbow = (c, p, d, lucky) => {
+  if (!d) { BURSTS.stars(c, p, null); return; }
+  const arcs = lucky ? [1, 0.72] : [1];
+  arcs.forEach((k, j) => {
+    const w = d.width * 0.86 * k, h = w / 2;
+    const cx = d.left + d.width / 2, base = d.bottom - 6;
+    spawn({ x: cx, y: base - h / 2, w, h, img: RAINBOW, delay: j * 160, ms: 1500,
+      frames: [{ clipPath: 'inset(0 100% 0 0)', opacity: 0.95 }, { clipPath: 'inset(0 0 0 0)', opacity: 0.95, offset: 0.35 }, { clipPath: 'inset(0 0 0 0)', opacity: 0.9, offset: 0.7 }, { clipPath: 'inset(0 0 0 0)', opacity: 0 }] });
+    if (j === 0) for (const side of [-1, 1]) {
+      spawn({ x: cx + side * w / 2, y: base - 8, size: 34, img: CLOUD('#ffffff'), delay: side < 0 ? 0 : 420, ms: 1300,
+        frames: [{ transform: 'scale(.2)', opacity: 0 }, { transform: 'scale(1.1)', opacity: 1, offset: 0.25 }, { transform: 'scale(1)', opacity: 1, offset: 0.7 }, { transform: 'scale(1) translateY(-6px)', opacity: 0 }] });
+    }
+  });
+  const n = lucky ? 18 : 7;
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI * (1 - i / (n - 1)), r = d.width * 0.43;
+    spawn({ x: d.left + d.width / 2 + Math.cos(a) * r, y: d.bottom - 6 - Math.sin(a) * r * 0.98, size: rnd(9, lucky ? 18 : 13),
+      img: lucky && i % 2 ? STAR('#ffd36b') : SPARK(pick(c.colors)), delay: 80 + i * (lucky ? 35 : 55), ms: 900,
+      frames: [{ transform: 'scale(0) rotate(0deg)', opacity: 0 }, { transform: 'scale(1.2) rotate(60deg)', opacity: 1, offset: 0.35 }, { transform: `translateY(${lucky ? 40 : 10}px) scale(0) rotate(140deg)`, opacity: 0 }] });
+  }
+};
+
 function bubble(text, color) {
   const p = charPoint();
   if (!p) return;
@@ -208,6 +244,11 @@ function idleFx() {
   } else if (c.idleFx === 'notes') {
     spawn({ x: p.x + rnd(-6, 12), y: p.y - p.r.height * 0.45, size: 15, text: pick(['♪', '♫']), color: pick(c.colors.slice(0, 2)), ms: 1600,
       frames: [{ transform: 'translate(0,0) rotate(-10deg)', opacity: 0 }, { transform: 'translate(-6px,-14px) rotate(8deg)', opacity: 1, offset: 0.3 }, { transform: 'translate(10px,-48px) rotate(-6deg)', opacity: 0 }] });
+  } else if (c.idleFx === 'dream') {
+    // little hearts and sparkles drift up from Lumi's horn
+    const heart = Math.random() < 0.5;
+    spawn({ x: p.x + rnd(-8, 8), y: p.y - p.r.height * 0.55, size: heart ? rnd(10, 14) : rnd(8, 12), img: heart ? HEART(pick(c.colors.slice(0, 2))) : SPARK(pick(c.colors)), ms: 1700,
+      frames: [{ transform: 'translate(0,0) scale(.4)', opacity: 0 }, { transform: `translate(${rnd(-10, 10)}px,-16px) scale(1)`, opacity: 1, offset: 0.3 }, { transform: `translate(${rnd(-18, 18)}px,-52px) scale(.7)`, opacity: 0 }] });
   } else if (c.idleFx === 'twinkle') {
     spawn({ x: p.x + rnd(-30, 30), y: p.y - p.r.height * rnd(0.5, 0.9), size: rnd(8, 12), img: SPARK(pick(c.colors)), ms: 1200,
       frames: [{ transform: 'scale(0) rotate(0deg)', opacity: 0 }, { transform: 'scale(1) rotate(45deg)', opacity: 1, offset: 0.5 }, { transform: 'scale(0) rotate(90deg)', opacity: 0 }] });
@@ -253,14 +294,26 @@ export function react(kind) {
     return;
   }
   if (kind === 'ac') { move(c.ac, 560); return; }
-  if (kind === 'error') { move(SHAKE, 460); bubble('?', c.colors[0]); return; }
+  if (kind === 'error') { move(SHAKE, 460); bubble(c.errorMark || '?', c.colors[0]); return; }
   if (kind === 'eq' || kind === 'win') {
     move(c.eq, c.eqMs, c.eqOrigin);
     const p = charPoint();
     if (!p) return;
     const d = document.getElementById('display')?.getBoundingClientRect();
-    BURSTS[c.burst](c, p, d?.width && getView() === 'calc' ? d : null);
+    BURSTS[c.burst](c, p, d?.width && getView() === 'calc' ? d : null, kind === 'eq' && special(c));
   }
+}
+
+/** The answer on screen, as a number (NaN if there isn't one). */
+function shownValue() {
+  const txt = document.getElementById('result')?.textContent || '';
+  return Number(txt.replace(/[^\d.\-eE]/g, ''));
+}
+/** Lumi loves repdigits (77, 111, 7777). */
+export function isLucky(v) { const s = String(Math.abs(v)); return Number.isInteger(v) && Math.abs(v) >= 11 && /^(\d)\1+$/.test(s); }
+function special(c) {
+  const v = shownValue();
+  return c.lucky ? isLucky(v) : false;
 }
 
 /** The character pops in when its theme is picked. */

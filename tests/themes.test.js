@@ -7,8 +7,8 @@ const css = readFileSync(new URL('../src/styles/themes.css', import.meta.url), '
 const sound = readFileSync(new URL('../src/fx/sound.js', import.meta.url), 'utf8');
 
 describe('theme catalogue', () => {
-  it('has 28 themes with unique, storage-safe ids', () => {
-    expect(THEMES.length).toBe(28);
+  it('has 29 themes with unique, storage-safe ids', () => {
+    expect(THEMES.length).toBe(29);
     const ids = THEMES.map((t) => t.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(id).toMatch(/^[a-z]{2,16}$/); // the inline head script only accepts this shape
@@ -19,9 +19,9 @@ describe('theme catalogue', () => {
       expect(sound, `${t.id} sound`).toMatch(new RegExp(`\\n\\s+${t.id}:\\s+\\{ num:`));
     }
   });
-  it('the five exclusive themes each have character, operator and AC art', () => {
+  it('the six exclusive themes each have character, operator and AC art', () => {
     const ex = THEMES.filter((t) => t.exclusive).map((t) => t.id);
-    expect(ex).toEqual(['astro', 'ronin', 'weaver', 'pinkpop', 'kitten']);
+    expect(ex).toEqual(['astro', 'ronin', 'weaver', 'pinkpop', 'kitten', 'unicorn']);
     for (const id of ex) for (const k of ['char', 'op', 'ac']) expect(ART[id][k]).toMatch(/^<svg [^>]*viewBox="0 0 64 64">[\s\S]*<\/svg>$/);
     // art is static vector drawing only: nothing that could run or load anything
     for (const id of ex) for (const k of ['char', 'op', 'ac']) expect(ART[id][k]).not.toMatch(/script|href|on\w+=|url\(|foreignObject/i);
@@ -49,9 +49,14 @@ describe('exclusive signature sounds and characters', async () => {
     for (const id of ex) {
       const c = CAST[id];
       expect(c.eq.length).toBeGreaterThan(2);
-      expect(['stars', 'slash', 'web', 'hearts', 'paws']).toContain(c.burst);
+      expect(['stars', 'slash', 'web', 'hearts', 'paws', 'rainbow']).toContain(c.burst);
       expect(css).toContain(`[data-bud-idle="${c.idle}"]`);
     }
+  });
+  it('Lumi celebrates repdigits', async () => {
+    const { isLucky } = await import('../src/ui/buddy.js');
+    for (const v of [11, 77, 111, 777, 7777, -444]) expect(isLucky(v), String(v)).toBe(true);
+    for (const v of [7, 12, 101, 7.7, NaN]) expect(isLucky(v), String(v)).toBe(false);
   });
   it('theme switching no longer uses a full-page view transition', () => {
     const ui = readFileSync(new URL('../src/ui/themes-ui.js', import.meta.url), 'utf8');
