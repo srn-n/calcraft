@@ -3,12 +3,12 @@
 ## Main store listing (default language: English, United States)
 
 **App name** (30 max, 30 used)
-Bouncy Calculator: Cute Themes
+Bouncy Calculator: Math & Play
 
 **Short description** (80 max, 79 used)
 Aesthetic calculator: 29 themes, live answers, math games, tip & unit converter
 
-**Full description** (4,000 max, 1,927 used)
+**Full description** (4,000 max, 1,900 used)
 
 ```
 Bouncy Calculator is a fun, aesthetic calculator with 29 themes, live answers and math games right on the keypad. Every key bounces, and the answer appears while typing.
@@ -91,8 +91,10 @@ Made in Sydney by Simply Made Studio.
 
 ## Why this wording (Dec 2026)
 - The plain word "calculator" is owned by preloaded apps with millions of installs. The name and
-  short description aim at the less crowded searches instead: "cute calculator", "calculator
-  themes", "aesthetic calculator".
+  short description aim at the less crowded searches instead: the name covers "math" and "play" (games), and the short
+  description covers "aesthetic calculator" and "themes".
+- The name was "Bouncy Calculator: Cute Themes" from 17 to 24 December 2026. See
+  `docs/changes/2026-12-24-app-name.md`.
 - The first sentence of the full description carries the search words. Each tool name ("tip
   calculator", "unit converter", "percentage calculator", "bill tracker", "scientific calculator")
   appears once. Repeating them counts as keyword stuffing under Play's metadata policy.

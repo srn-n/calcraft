@@ -112,3 +112,5 @@ Quick reference for anyone picking this project up. Keep it current.
 - 1.2.0 (code 18): a new Exclusive theme, Lavender Dream (Lumi the unicorn), with its own reactions
   and sounds: 29 themes in all. The store listing was
   rewritten for search. See `docs/releases/1.2.0.md`.
+- 2026-12-24: the Play store name is now "Bouncy Calculator: Math & Play" (was "Cute Themes").
+  See `docs/changes/2026-12-24-app-name.md`.
