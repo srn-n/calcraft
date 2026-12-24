@@ -14,12 +14,12 @@ It has 29 themes (23 based on real objects and 6 Exclusive character themes), fo
 ```bash
 npm install
 npm run dev          # http://localhost:5173 with hot reload
-npm test             # 161 unit tests (engine, editing, games, units, bills, security)
+npm test             # 183 unit tests (engine, editing, games, units, bills, security, install)
 npm run build        # dist/ — host anywhere; installable PWA, works offline
 npm run build:single # dist-single/index.html — one file, double-click to open (file://)
 ```
 
-**Install on Windows today:** run `npm run build && npm run preview`, open the page in Edge or Chrome, and click *Install app* in the address bar. It runs in its own window and works offline.
+**Install it as an app:** open https://calcraft-rho.vercel.app/ and use the **Install** button. Chrome and Edge open their own install window; Safari and Firefox show the steps. It runs in its own window and works offline.
 
 ## Features
 
@@ -56,6 +56,7 @@ src/
   core/        calculator.js (editing rules) · store.js · storage.js
   ui/          keypad · display · history · themes-ui · palette · tools · games/
   fx/          haptics · sound (Web Audio) · confetti (pooled canvas)
+  install/     Install button, section and steps (website only)
   styles/      fonts.css · base.css · themes.css (one block per theme)
   themes.js    theme catalogue (name, reference, swatch, sound profile)
 public/        manifest, service worker, icons

@@ -1,0 +1,63 @@
+/* Install button, section and steps (website only, see install.js). Uses the theme's own tokens. */
+.icon-btn.install-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: auto; padding: 0 13px 0 10px; font: 700 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; }
+.install-btn .install-icon { display: grid; }
+.install-btn svg { width: 18px; height: 18px; }
+
+/* Phones: just the word, so the theme's name keeps its room. Narrow phones: just the icon. */
+@media (max-width: 559px) {
+  .icon-btn.install-btn { padding: 0 9px; letter-spacing: 0; }
+  .install-btn .install-icon { display: none; }
+}
+@media (max-width: 379px) {
+  .icon-btn.install-btn { width: 40px; padding: 0; }
+  .install-btn .install-icon { display: grid; }
+  .install-btn .install-word { display: none; }
+}
+/* Where the tabs share the header's row (base.css, "Compact header" and landscape phones) there is no
+   room for a fourth button. The section below still has one. */
+@media (max-height: 600px) and (orientation: portrait), (max-height: 600px) and (max-width: 559px), (orientation: landscape) and (max-height: 520px) {
+  .icon-btn.install-btn { display: none; }
+}
+@media (max-height: 780px) and (orientation: portrait) {
+  :is(.app.is-sci, .app[data-view="games"]) .install-btn { display: none; }
+}
+
+/* The section sits under the calculator, one scroll down. Only on the Calc tab, and not while the
+   opening splash is up, so a swipe there can't scroll the page behind it. */
+.install-section {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  width: min(460px, calc(100% - 28px)); margin: 6px auto calc(var(--sa-b) + 20px); padding: 16px 18px;
+  color: var(--text); background: var(--device-solid, var(--bg)); border: 1px solid var(--border); border-radius: var(--r-card);
+}
+.shell:has(> .app:not([data-view="calc"])) + .install-section { display: none; }
+html:has(#splash) .install-section { display: none; }
+.install-section h2 { margin: 0 0 3px; font: 800 16px/1.25 var(--font-display); }
+.install-section p { margin: 0; font: 500 12px/1.45 var(--font-mono); color: var(--muted); }
+.install-section .pill-btn { flex: none; min-height: 44px; }
+@media (min-width: 560px) and (min-height: 600px) { .install-section { margin: 0 auto 24px; } }
+@media (min-width: 920px) and (min-height: 600px) { .install-section { width: 824px; } }
+
+/* With the section below it the page can scroll, and a phone's toolbar then slides away. Sizing the
+   calculator to the screen *with* the toolbar (svh) keeps it exactly as it was: no key resizes mid-scroll.
+   A small accidental drag snaps back to the calculator. */
+@supports (height: 100svh) {
+  @media (max-width: 559px), (max-height: 599px) {
+    html.can-install { --gap: clamp(7px, 1.4svh, 12px); scroll-snap-type: y proximity; }
+    html.can-install .shell { min-height: 100svh; scroll-snap-align: start; }
+    html.can-install .app { --vh: 100svh; min-height: 0; height: 100svh; }
+    html.can-install .install-section { scroll-snap-align: end; scroll-margin-bottom: calc(var(--sa-b) + 20px); }
+  }
+  /* Sloppy taps never scroll: drags that start on a key are ignored. Small screens keep them, because
+     the header button is hidden there and scrolling is the way to the section. */
+  @media (max-width: 559px) and (min-height: 601px) { html.can-install .key { touch-action: none; } }
+}
+
+.install-sheet.sheet { width: min(420px, 100vw); }
+.install-steps { list-style: none; counter-reset: step; display: grid; gap: 12px; margin: 16px 0; padding: 0; font: 500 15px/1.45 var(--font-ui); }
+.install-steps li { counter-increment: step; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; }
+.install-steps li::before { content: counter(step); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 13px/1 var(--font-mono); }
+.install-inline { display: inline-flex; align-items: center; gap: 4px; vertical-align: bottom; }
+.install-inline > span { display: grid; }
+.install-inline svg { width: 18px; height: 18px; }
+.install-note { margin: 0 0 8px; font: 500 12px/1.5 var(--font-mono); color: var(--muted); }
+.text-btn.install-done { min-height: 44px; margin-left: -8px; text-transform: none; letter-spacing: 0; text-decoration: underline; text-underline-offset: 3px; }

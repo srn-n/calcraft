@@ -53,6 +53,9 @@ Quick reference for anyone picking this project up. Keep it current.
 - Theme switching (`applyTheme` in `src/ui/themes-ui.js`) uses a colour burst from the tap that hides
   the restyle, then a bounce. No full-page View Transition.
 - Removed themes go in `RENAMED` (`src/themes.js`), so saved choices migrate instead of resetting.
+- Installable website: `src/install/` (button, section, steps) and `public/sw.js`. `vite.config.js` adds
+  them to the web build only and writes the service worker's file list and version, so there is nothing
+  to bump. Don't import `src/install/` from `main.js`: that would put it in the Android app.
 - The ☰ menu (`#menuSheet`) holds the settings, feedback and legal sections. The palette button
   (`#themeSheet`) holds only themes.
 
@@ -114,3 +117,5 @@ Quick reference for anyone picking this project up. Keep it current.
   rewritten for search. See `docs/releases/1.2.0.md`.
 - 2026-12-24: the Play store name is now "Bouncy Calculator: Math & Play" (was "Cute Themes").
   See `docs/changes/2026-12-24-app-name.md`.
+- 2026-12-24: the website can be installed as an app (Install button, steps for iPhone, Mac Safari and
+  Firefox, full offline copy). Website only. See `docs/changes/2026-12-24-installable-web-app.md`.

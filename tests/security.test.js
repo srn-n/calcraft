@@ -71,8 +71,10 @@ describe('pentest hardening', () => {
   });
   it('service worker caches by path (no ?query cache explosion)', () => {
     const sw = read('public/sw.js');
-    expect(sw).toMatch(/url\.origin \+ url\.pathname/);
-    expect(sw).not.toMatch(/c\.put\(req,/);
+    expect(sw).toMatch(/saved\(url\.pathname\)/);
+    // The cache holds only the published files saved at install: nothing is written to it later.
+    expect(sw).not.toMatch(/\.put\(/);
+    expect(sw.match(/addAll\(/g)).toHaveLength(1);
   });
   it('free-text inputs are length-limited', () => {
     const html = read('index.html');

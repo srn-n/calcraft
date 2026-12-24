@@ -1,11 +1,11 @@
 {
   "name": "Bouncy Calculator",
   "short_name": "Bouncy",
-  "description": "By Simply Made Studio. A fast, offline, deeply interactive calculator with 24 themes, tools and games.",
+  "description": "By Simply Made Studio. A fast, offline, deeply interactive calculator with 29 themes, tools and games.",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
   "background_color": "#e9e4dc",
   "theme_color": "#e9e4dc",
   "orientation": "any",
